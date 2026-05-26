@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "family-office-intelligence"
+version = "0.1.0"
+description = "Factor tilt, look-through exposure, scenario analysis, and rebalance memos for family-office CIOs."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Alexander Persson" }]
+keywords = ["finance", "portfolio", "fama-french", "factor-analysis", "family-office"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dynamic = ["dependencies"]
+
+[project.scripts]
+fointel = "family_office_intel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alexanderpersson/family-office-intelligence"
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: integration tests that hit live data sources (skipped by default)",
+]
+addopts = "-ra -q -m 'not slow'"
+filterwarnings = [
+    "ignore::DeprecationWarning:pandas",
+    "ignore::FutureWarning:yfinance",
+]
