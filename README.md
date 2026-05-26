@@ -220,7 +220,7 @@ flag for arbitrary portfolio input is the next-iteration item).
 
 ---
 
-*Built to the standards in [`PORTFOLIO_POLICY.md`](../PORTFOLIO_POLICY.md):
+*Engineering standards:
 permissive code (MIT), public data first (Ken French + Yahoo), every
 claim grounded in the regression output and the bundled memo artifact,
 honest about what FF-3 can and can't explain.*
